@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মাওয়াদ্দাহ ফুডস | খাঁটি খেজুরের গুড়</title>
+<meta name="description" content="সরাসরি গ্রাম থেকে খাঁটি খেজুরের পাটালি, ঝোলা ও হাঁড়ি গুড়। ঘরে বসে অর্ডার করুন, বিকাশ বা ক্যাশ অন ডেলিভারিতে।">
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+
+  <section class="about">
+    <p>মাওয়াদ্দাহ ফুডস বিক্রি করে খেজুরের রসের তৈরি আসল গুড়। সরাসরি গ্রাম থেকে সংগ্রহ করা হয়, কোনো চিনি বা ভেজাল মেশানো হয় না।</p>
+  </section>
+
+  <div class="features">
+    <div class="feat">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c3 3 3 7 0 10-3-3-3-7 0-10z"/><path d="M12 12v10M8 22h8"/></svg>
+      <p>খাঁটি খেজুরের রস</p>
+    </div>
+    <div class="feat">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12l5 5L20 6"/></svg>
+      <p>কোনো ভেজাল নেই</p>
+    </div>
+    <div class="feat">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+      <p>ঐতিহ্যবাহী পদ্ধতি</p>
+    </div>
+    <div class="feat">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/><path d="M9 19v-5h6v5"/></svg>
+      <p>সরাসরি আপনার বাসায়</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">গুড় বেছে নিন</h2>
+  <div class="grid" id="grid"></div>
+
+  <div class="faq">
+    <h2 class="section-title">সাধারণ প্রশ্ন</h2>
+    <details>
+      <summary>ডেলিভারি কত দিনে পাবো?</summary>
+      <p>সাধারণত অর্ডারের ২-৩ কর্মদিবসের মধ্যে ডেলিভারি হয়ে যায়।</p>
+    </details>
+    <details>
+      <summary>পেমেন্ট কীভাবে করবো?</summary>
+      <p>বিকাশে আগে পাঠাতে পারেন, অথবা পণ্য হাতে পেয়ে ক্যাশ অন ডেলিভারিতে টাকা দিতে পারেন।</p>
+    </details>
+    <details>
+      <summary>গুড় কি খাঁটি?</summary>
+      <p>হ্যাঁ, সরাসরি খেজুরের রস থেকে তৈরি, কোনো চিনি বা ভেজাল মেশানো হয় না।</p>
+    </details>
+  </div>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+var grid = document.getElementById("grid");
+PRODUCTS.forEach(function(p){
+  var a = document.createElement("a");
+  a.className = "p-card";
+  a.href = "order-" + p.id + ".html";
+  a.innerHTML =
+    '<div class="ph"><img src="' + p.img + '" alt="" loading="lazy"></div>' +
+    '<div class="pb">' +
+      '<p class="nm"></p>' +
+      '<p class="pr">৳ ' + bn(p.price) + '<s>৳ ' + bn(p.old) + '</s></p>' +
+      '<p class="un">' + p.unit + '</p>' +
+      '<span class="cta">অর্ডার করুন</span>' +
+    '</div>';
+  a.querySelector(".nm").textContent = p.name;
+  var img = a.querySelector(".ph img");
+  img.alt = p.name;
+  img.onerror = function(){
+    var ph = a.querySelector(".ph");
+    ph.innerHTML = '<div class="ph-fallback"></div>';
+    ph.querySelector(".ph-fallback").textContent = p.name;
+  };
+  grid.appendChild(a);
+});
+</script>
+</body>
+</html>
